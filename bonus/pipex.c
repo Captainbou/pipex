@@ -6,125 +6,159 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 22:53:05 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/02 17:44:22 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/04 23:25:11 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex_bonus.h"
 
-void process1(int *fd,char **v,char **env)
+void process1(int **fd, char **v, char **env)
 {
-    char *p;
-    int fd_file1;
-    char **tmp;
-    
-    fd_file1 = open(v[1],O_RDONLY);
-    if(fd_file1 < 0)
-        close_exit(4,fd);
-    if(dup2(fd_file1,STDIN_FILENO) < 0)
-        close_exit(6,fd);
-    if(dup2(fd[1],STDOUT_FILENO) < 0)
-        close_exit(6,fd);
-    close(fd[0]);
-    close(fd[1]);
-    close(fd_file1);
-    p = process1_helper(v,env,&tmp);
-    if(!p)
-        ft_exit(7);
-    if(execve(p,tmp,env) < 0)
-    {
-        free(p);
-        free_array(tmp);
-        ft_exit(3);
-    }
-}
+	char *p;
+	int fd_file1;
+	char **tmp;
 
-void last_process(int *fd,char **v,char **env)
-{
-    char **tmp;
-    int fd_file2;
-    char *p;
-
-    fd_file2 = open(v[4],O_RDWR | O_CREAT | O_TRUNC);
-    if(fd_file2 < 0)
-        close_exit(4,fd);
-    if(dup2(fd[0],STDIN_FILENO) < 0)
-        close_exit(6,fd);
-    if(dup2(fd_file2,STDOUT_FILENO) < 0)
-        close_exit(6,fd);
-    close(fd[1]);
-    close(fd[0]);
-    close(fd_file2);
-    p = last_process_helper(v,env,&tmp);
-    if(!p)
-        ft_exit(127);
-    if(execve(p,tmp,env) < 0)
-    {
-        free(p);
-        free_array(tmp);
-        ft_exit(3);
-    }
+	fd_file1 = open(v[1], O_RDONLY);
+	if (fd_file1 < 0)
+		close_exit(4, fd);
+	if (dup2(fd_file1, STDIN_FILENO) < 0)
+		close_exit(6, fd);
+	if (dup2(fd[0][1], STDOUT_FILENO) < 0)
+		close_exit(6, fd);
+	ft_close(fd);
+	close(fd_file1);
+	p = process1_helper(v, env, &tmp);
+	if(!p)
+	{
+		free_array(tmp);
+		ft_exit(127);
+	}
+	execve(p,tmp,env);
+	free(p);
+	free_array(tmp);
+	ft_exit(3);
 }
-void process_in_middle(int i,int *fd, char **v, char **env)
+	
+void last_process(int **fd, char **v, char **env, int c)
 {
-    char **tmp;
-    char *p;
-    if(dup2(fd[0],STDIN_FILENO) < 0)
-    {
-        ft_printf("here");
-        close_exit(6,fd);
-    }
-    if(dup2(fd[1],STDOUT_FILENO) < 0)
-        close_exit(6,fd);
-    close(fd[1]);
-    close(fd[0]);
-    p = process_in_middle_helper(i,v,env,&tmp);
-    if(!p)
-        ft_exit(127);
-    if(execve(p,tmp,env) < 0)
-    {
-        free(p);
-        free_array(tmp);
-        ft_exit(3);
-    }
+	char **tmp;
+	int fd_file2;
+	char *p;
+
+	fd_file2 = open(v[c - 1],O_CREAT | O_RDWR | O_TRUNC,0644);
+	if (fd_file2 < 0)
+		close_exit(4, fd);
+	if(c % 2 == 0)
+	{
+		if (dup2(fd[1][0], STDIN_FILENO) < 0)
+			close_exit(6, fd);
+	}
+	else
+	{
+		if (dup2(fd[0][0], STDIN_FILENO) < 0)
+			close_exit(6, fd);
+	}
+	if (dup2(fd_file2, STDOUT_FILENO) < 0)
+		close_exit(6, fd);
+	ft_close(fd);
+	close(fd_file2);
+	p = last_process_helper(v, env, &tmp,c);
+	if(!p)
+	{
+		free_array(tmp);
+		ft_exit(127);
+	}
+	execve(p,tmp,env);
+	free(p);
+	free_array(tmp);
+	ft_exit(3);
+}
+void process_in_middle_odd(int i, int **fd, char **v, char **env)
+{
+	char **tmp;
+	char *p;
+	
+	if (dup2(fd[0][0], STDIN_FILENO) < 0)
+		close_exit(6, fd);
+	if (dup2(fd[1][1], STDOUT_FILENO) < 0)
+		close_exit(6, fd);
+	ft_close(fd);
+	p = process_in_middle_helper(i, v, env, &tmp);
+	if(!p)
+	{
+		free_array(tmp);
+		ft_exit(127);
+	}
+	execve(p,tmp,env);
+	free(p);
+	free_array(tmp);
+	ft_exit(3);
+}
+void process_in_middle_even(int i, int **fd, char **v, char **env)
+{
+	char **tmp;
+	char *p;
+	
+	if (dup2(fd[1][0], STDIN_FILENO) < 0)
+		close_exit(6, fd);
+	if (dup2(fd[0][1], STDOUT_FILENO) < 0)
+		close_exit(6, fd);
+	ft_close(fd);
+	p = process_in_middle_helper(i, v, env, &tmp);
+	if(!p)
+	{
+		free_array(tmp);
+		ft_exit(127);
+	}
+	execve(p,tmp,env);
+	free(p);
+	free_array(tmp);
+	ft_exit(3);
 }
 
 int main(int c, char **v, char **env)
 {
-    int fd[2];
-    int pid;
-    int i;
-    int status;
-    
-    i = 2;
-    while(i < c - 2)
-    {
-    if( 
-        pipe(fd) == -1)
-        ft_exit(1);
-        pid = fork();
-        if(pid < 0)
-            close_exit(5,fd);
-        if(pid != 0)
-            ft_close(fd);
-        if(pid == 0 && i == 2)
-            process1(fd,v,env);
-        else if (pid == 0 && i == (c - 2))
-            last_process(fd,v,env);
-        else if (pid == 0)
-            process_in_middle(i,fd,v,env);
-        waitpid(pid,&status,0);
-        if(WEXITSTATUS(status))
-            return(ft_close(fd),WEXITSTATUS(status));
-        i++;
-    }
-        // pid = fork();
-        // if(pid < 0)
-        //     close_exit(5,fd);
-        // if(pid == 0)
-        //     last_process(fd,v,env);
-        // waitpid(pid,&status,0);
-        // if(WEXITSTATUS(status))
-        //     return(WEXITSTATUS(status));
-    
+	int **fd;
+	int pid;
+	int i;
+	int status;
+
+	fd = malloc(2 * sizeof(int *));
+	fd[0] = malloc(2 * sizeof(int));
+	fd[1] = malloc(2 * sizeof(int));
+	i = 2;
+	if (pipe(fd[0]) == -1 || pipe(fd[1]) == -1)
+		ft_exit(1);
+	while (i < c - 1)
+	{
+		pid = fork();
+		if (pid < 0)
+			close_exit(5, fd);
+		if (pid == 0 && i == 2)
+			process1(fd, v, env);
+		else if (pid == 0 && i == (c - 2))
+			last_process(fd, v, env, c);
+		else if (pid == 0 && (i % 2) != 0)
+			process_in_middle_odd(i, fd, v, env);
+		else if (pid == 0 && (i % 2) == 0)
+			process_in_middle_even(i, fd, v, env);
+		char *s = malloc(10);
+		if(i % 2 == 0)
+		{
+			close(fd[1][1]);
+			close(fd[1][0]);
+			pipe(fd[1]);
+		}
+		else
+		{
+			close(fd[0][0]);
+			close(fd[0][1]);
+			pipe(fd[0]);
+		}
+		waitpid(pid, &status, 0);
+		if (WEXITSTATUS(status))
+			return (ft_close(fd), WEXITSTATUS(status));
+		i++;
+	}
+	ft_close(fd);
 }
