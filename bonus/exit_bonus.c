@@ -6,25 +6,39 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 17:37:34 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/10 16:45:18 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/10 21:54:56 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex_bonus.h"
 
-void ft_exit(int exit_code)
+void ft_exit(int exit_code,char *arg)
 {
-    perror("pipex");
+    if(arg)
+    {
+        ft_putstr_fd("pipex: ",2);
+        ft_putstr_fd(arg,2);
+        ft_putendl_fd(": command not found",2);
+        free(arg);
+    }
+    else
+        perror("pipex");
     exit(exit_code);
 }
 
-void close_exit(int exit_status, int **fd)
+void close_exit(int exit_status, int **fd,char *arg)
 {
     int  i;
     int  j;
 
     i = 0;
-    perror("pipex");
+    if(arg)
+    {
+        ft_putstr_fd("pipex: ",2);
+        perror(arg);
+    }
+    else
+        perror("pipex");
     while (i < 2)
     {
         j = 0;
@@ -37,23 +51,25 @@ void close_exit(int exit_status, int **fd)
         i++;
     }
     free(fd);
-    // close(fd[0][1]);
-    // close(fd[1][1]);
-    // close(fd[1][0]);
-    // close(fd[0][0]);
-    exit(exit_status);
-}
-void close_exit_(int exit_status, int fd)
-{
-    perror("pipex");
-    close(fd);
     exit(exit_status);
 }
 
 void ft_close(int **fd)
 {
-    close(fd[0][1]);
-    close(fd[1][0]);
-    close(fd[0][0]);
-    close(fd[1][1]);
+    int  i;
+    int  j;
+
+    i = 0;
+    while (i < 2)
+    {
+        j = 0;
+        while (j < 2)
+        {
+            close(fd[i][j]);
+            j++;
+        }
+        free(fd[i]);
+        i++;
+    }
+    free(fd);
 }

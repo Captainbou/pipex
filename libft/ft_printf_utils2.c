@@ -6,29 +6,11 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/27 20:13:44 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/01/01 22:11:05 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/10 21:56:56 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-
-char	*ft_strdup(const char *s1)
-{
-	int		i;
-	char	*s;
-
-	i = 0;
-	s = malloc(ft_str_len(s1) + 1);
-	if (!s)
-		return (NULL);
-	while (s1[i])
-	{
-		s[i] = s1[i];
-		i++;
-	}
-	s[i] = '\0';
-	return (s);
-}
 
 static int	int_lenght(int num)
 {
