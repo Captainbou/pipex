@@ -1,17 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pipex.c                                            :+:      :+:    :+:   */
+/*   pipex_bonus.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 22:53:05 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/04 23:25:11 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/10 16:51:18 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex_bonus.h"
 
+void ff(){system("lsof -c pipex_bonus");}
 void process1(int **fd, char **v, char **env)
 {
 	char *p;
@@ -45,6 +46,7 @@ void last_process(int **fd, char **v, char **env, int c)
 	int fd_file2;
 	char *p;
 
+	
 	fd_file2 = open(v[c - 1],O_CREAT | O_RDWR | O_TRUNC,0644);
 	if (fd_file2 < 0)
 		close_exit(4, fd);
@@ -69,10 +71,12 @@ void last_process(int **fd, char **v, char **env, int c)
 		ft_exit(127);
 	}
 	execve(p,tmp,env);
+
 	free(p);
 	free_array(tmp);
 	ft_exit(3);
 }
+
 void process_in_middle_odd(int i, int **fd, char **v, char **env)
 {
 	char **tmp;
@@ -115,14 +119,15 @@ void process_in_middle_even(int i, int **fd, char **v, char **env)
 	free_array(tmp);
 	ft_exit(3);
 }
-
 int main(int c, char **v, char **env)
 {
 	int **fd;
 	int pid;
 	int i;
 	int status;
-
+	atexit(ff);
+	if(c < 5)
+		return(1);
 	fd = malloc(2 * sizeof(int *));
 	fd[0] = malloc(2 * sizeof(int));
 	fd[1] = malloc(2 * sizeof(int));
@@ -142,7 +147,6 @@ int main(int c, char **v, char **env)
 			process_in_middle_odd(i, fd, v, env);
 		else if (pid == 0 && (i % 2) == 0)
 			process_in_middle_even(i, fd, v, env);
-		char *s = malloc(10);
 		if(i % 2 == 0)
 		{
 			close(fd[1][1]);
@@ -156,9 +160,9 @@ int main(int c, char **v, char **env)
 			pipe(fd[0]);
 		}
 		waitpid(pid, &status, 0);
-		if (WEXITSTATUS(status))
-			return (ft_close(fd), WEXITSTATUS(status));
 		i++;
 	}
 	ft_close(fd);
+	if (WEXITSTATUS(status))
+		return (WEXITSTATUS(status));
 }

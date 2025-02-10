@@ -2,8 +2,8 @@ NAME = pipex
 NAME_B = pipex_bonus
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-SRC = pipex.c pipex_utils.c exit.c
-SRC_B = 
+SRC = pipex.c pipex_utils.c exit.c ft_split_pipex.c
+SRC_B = bonus/exit_bonus.c bonus/pipex_utils_bonus.c bonus/pipex_bonus.c
 OBJ = $(SRC:.c=.o)
 OBJ_B = $(SRC_B:.c=.o)
 

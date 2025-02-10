@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 17:39:44 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/02 21:19:50 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/08 22:31:13 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,9 @@ char *check_exe(char *paths,char *exe)
 {
     char **tmp;
     
-    if(!access(exe,X_OK))
+    if(exe[0] == '/' && !access(exe,X_OK))
+        return(ft_strdup(exe));
+    if(exe[0] == '.' && !access(exe,X_OK))
         return(ft_strdup(exe));
     if(exe[0] == '.' || exe[0] == '/')
         return(NULL);
@@ -80,7 +82,7 @@ char *process1_helper(char **v,char **env,char ***tmp)
             break ;
         i++;
     }
-    *tmp = ft_split(v[2], ' ');
+    *tmp = ft_split_pipex(v[2], ' ');
     if(!*tmp || !*tmp[0])
         return (NULL);
     pth = ft_substr(env[i],5,ft_str_len(env[i]) - 5);
@@ -98,7 +100,7 @@ char *process2_helper(char **v,char **env,char ***tmp)
             break ;
         i++;
     }
-    *tmp = ft_split(v[3], ' ');
+    *tmp = ft_split_pipex(v[3], ' ');
     if(!*tmp || !*tmp[0])
         return (NULL);
     pth = ft_substr(env[i],5,ft_str_len(env[i]) - 5);

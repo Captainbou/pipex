@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 23:02:01 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/02 16:08:25 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/08 21:02:01 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,3 +23,4 @@ char *process2_helper(char **v,char **env,char ***tmp);
 void ft_exit(int exit_code);
 void close_exit(int exit_status, int *fd);
 void ft_close(int *fd);
+char	**ft_split_pipex(char const *s, char c);

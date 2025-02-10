@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 22:53:05 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/02 22:17:44 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/10 16:40:20 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void process2(int *fd,char **v,char **env)
     int fd_file2;
     char *p;
 
-    fd_file2 = open(v[4],O_RDWR | O_CREAT | O_TRUNC);
+    fd_file2 = open(v[4],O_CREAT | O_RDWR | O_TRUNC,0644);
     if(fd_file2 < 0)
         close_exit(1,fd);
     if(dup2(fd[0],STDIN_FILENO) < 0)
@@ -68,10 +68,10 @@ void process2(int *fd,char **v,char **env)
     ft_exit(3);
 }
 
-// void ff()
-// {
-//     system("lsof -c pipex");
-// }
+void ff()
+{
+    system("lsof -c pipex");
+}
 
 int main(int c, char **v, char **env)
 {
@@ -79,9 +79,11 @@ int main(int c, char **v, char **env)
     int pid1;
     int pid2;
     int status;
-
-    if(c != 5 || pipe(fd) == -1)
+    atexit(ff);
+    if(c != 5)
         exit(1);
+    if(pipe(fd) == -1)
+        ft_exit(1);
     pid1 = fork();
     if(pid1 < 0)
         close_exit(5,fd);
@@ -95,6 +97,5 @@ int main(int c, char **v, char **env)
     ft_close(fd);
     waitpid(pid1,&status,0);
     waitpid(pid2,&status,0);
-    if(status)
-        exit(WEXITSTATUS(status));
+    return(WEXITSTATUS(status));
 }

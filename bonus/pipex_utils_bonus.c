@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pipex_utils.c                                      :+:      :+:    :+:   */
+/*   pipex_utils_bonus.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 17:39:44 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/03 18:05:55 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/10 14:39:39 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,9 @@ char *check_exe(char *paths,char *exe)
 {
     char **tmp;
     
-    if(!access(exe,X_OK))
+    if(exe[0] == '/' && !access(exe,X_OK))
+        return(ft_strdup(exe));
+    if(exe[0] == '.' && !access(exe,X_OK))
         return(ft_strdup(exe));
     if(exe[0] == '.' || exe[0] == '/')
         return(NULL);
