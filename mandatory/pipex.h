@@ -6,11 +6,11 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 23:02:01 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/08 21:02:01 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/12 19:58:31 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "./libft/libft.h"
+#include "../libft/libft.h"
 #include <stdio.h>
 #include <fcntl.h>
 #include <string.h>

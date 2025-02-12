@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 17:37:34 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/10 21:54:56 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/12 20:08:49 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,12 @@ void ft_exit(int exit_code,char *arg)
     else
         perror("pipex");
     exit(exit_code);
+}
+
+void ft_quit()
+{
+	perror("pipex");
+	exit(1);
 }
 
 void close_exit(int exit_status, int **fd,char *arg)

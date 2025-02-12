@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 17:39:44 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/10 14:39:39 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/12 20:13:28 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,11 +78,30 @@ char *process1_helper(char **v,char **env,char ***tmp)
 
     while (env[i])
     {
-        if (ft_strnstr(env[i],"PATH",500))
+        if (!ft_strncmp(env[i],"PATH",4))
             break ;
         i++;
     }
+    env[i] = &env[i][5];
     *tmp = ft_split(v[2], ' ');
+    if(!*tmp || !*tmp[0])
+        return (NULL);
+    pth = ft_substr(env[i],5,ft_str_len(env[i]) - 5);
+    return (check_exe(pth,*tmp[0]));
+}
+char *process1_helper_heredoc(char **v,char **env,char ***tmp)
+{
+    int i = 0;
+    char *pth;
+
+    while (env[i])
+    {
+        if (!ft_strncmp(env[i],"PATH",4))
+            break ;
+        i++;
+    }
+    env[i] = &env[i][5];
+    *tmp = ft_split(v[3], ' ');
     if(!*tmp || !*tmp[0])
         return (NULL);
     pth = ft_substr(env[i],5,ft_str_len(env[i]) - 5);
@@ -96,10 +115,11 @@ char *last_process_helper(char **v,char **env,char ***tmp, int c)
 
     while (env[i])
     {
-        if (ft_strnstr(env[i],"PATH",500))
+        if (!ft_strncmp(env[i],"PATH",4))
             break ;
         i++;
     }
+    env[i] = &env[i][5];
     *tmp = ft_split(v[c - 2], ' ');
     if(!*tmp || !*tmp[0])
         return (NULL);
@@ -113,10 +133,11 @@ char *process_in_middle_helper(int j,char **v,char **env,char ***tmp)
 
     while (env[i])
     {
-        if (ft_strnstr(env[i],"PATH",500))
+        if (!ft_strncmp(env[i],"PATH",4))
             break ;
         i++;
     }
+    env[i] = &env[i][5];
     *tmp = ft_split(v[j], ' ');
     if(!*tmp || !*tmp[0])
         return (NULL);

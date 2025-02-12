@@ -2,7 +2,7 @@ NAME = pipex
 NAME_B = pipex_bonus
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-SRC = pipex.c pipex_utils.c exit.c ft_split_pipex.c
+SRC = mandatory/pipex.c mandatory/pipex_utils.c mandatory/exit.c mandatory/ft_split_pipex.c
 SRC_B = bonus/exit_bonus.c bonus/pipex_utils_bonus.c bonus/pipex_bonus.c
 OBJ = $(SRC:.c=.o)
 OBJ_B = $(SRC_B:.c=.o)
@@ -15,11 +15,10 @@ $(NAME): $(OBJ)
 $(NAME_B): $(OBJ_B) 
 	$(CC) $(CFLAGS) $(OBJ_B) libft/libft.a -o $(NAME_B)
 
-
-%.o: %.c pipex.h
+mandatory/%.o: mandatory/%.c mandatory/pipex.h libft/libft.a
 	$(CC) $(CFLAGS) -c $< -o $@
 
-bonus/%.o: bonus/%.c bonus/pipex_bonus.h
+bonus/%.o: bonus/%.c bonus/pipex_bonus.h libft/libft.a
 	$(CC) $(CFLAGS) -c $< -o $@
 	
 bonus: libft $(NAME_B)

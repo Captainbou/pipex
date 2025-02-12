@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 22:53:05 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/10 16:40:20 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/12 20:04:22 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ int main(int c, char **v, char **env)
     int pid1;
     int pid2;
     int status;
-    atexit(ff);
+
     if(c != 5)
         exit(1);
     if(pipe(fd) == -1)
