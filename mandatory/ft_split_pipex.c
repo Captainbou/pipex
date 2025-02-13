@@ -6,13 +6,13 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/25 20:33:08 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/08 21:03:04 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/13 18:29:56 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex.h"
 
-static int	count_words(char const *s, char c)
+int	count_words(char const *s, char c)
 {
 	int	i;
 	int	count;
@@ -23,12 +23,6 @@ static int	count_words(char const *s, char c)
 	in_word = 0;
 	while (s[i])
 	{
-		if (s[i] == '\'')
-		{
-			i++; 
-			while (s[i] && s[i] != '\'')
-				i++;
-		}
 		if (s[i] != c && s[i] != '\t' && in_word == 0)
 		{
 			count++;
@@ -48,12 +42,12 @@ void	free_arr(char **str, int i)
 	free(str);
 }
 
-static char	**split_string(int a, char c, char **str, char *s)
+char	**split_string(int a, char c, char **str, char *s)
 {
 	int	i;
 	int	j;
 	int	k;
-	int f;
+	int	f;
 
 	i = 0;
 	while (i < a)
@@ -63,24 +57,9 @@ static char	**split_string(int a, char c, char **str, char *s)
 		f = 0;
 		while (s[k] && (s[k] == c || s[k] == '\t'))
 			k++;
-		if(s[k] == '\'')
-		{
-			k++;
+		while (s[j + k] && s[j + k] != c && s[k + j] != '\t')
 			j++;
-			while (s[j + k] && s[j + k + 1] != '\'')
-				j++;
-			j++;
-			f = 1;
-		}
-		else
-		{
-			while (s[j + k] && s[j + k] != c && s[k + j] != '\t')
-				j++;
-			f = 0;
-		}
 		str[i] = ft_substr(s, k, j);
-		if (f == 1)
-			k++;
 		if (!str[i])
 		{
 			free_arr(str, i);
@@ -94,8 +73,8 @@ static char	**split_string(int a, char c, char **str, char *s)
 
 char	**ft_split_pipex(char const *s, char c)
 {
-	char	**str;
-	int		count;
+	char **str;
+	int count;
 
 	if (!s || !*s)
 		return (NULL);
