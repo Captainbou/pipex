@@ -6,37 +6,28 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 22:53:05 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/13 18:43:37 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/14 16:47:25 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex_bonus.h"
 
-void	alloc_fds(int *i, int ***fd, char **v)
+void	alloc_fds(int *i, int fd[2][2], char **v)
 {
 	if (!ft_strncmp("here_doc", v[1], 8))
 		*i = 3;
 	else
 		*i = 2;
-	*fd = malloc(2 * sizeof(int *));
-	if (!fd)
-		ft_quit();
-	(*fd)[0] = malloc(2 * sizeof(int));
-	if (!(*fd)[0])
-		free(fd), ft_quit();
-	(*fd)[1] = malloc(2 * sizeof(int));
-	if (!(*fd)[1])
-		free((*fd)[0]), free(fd), ft_quit();
-	if (pipe((*fd)[0]) == -1)
-		ft_exit_failure_pipe(*fd, 2);
-	if (pipe((*fd)[1]) == -1)
+	if (pipe(fd[0]) == -1)
+		ft_exit_failure_pipe();
+	if (pipe(fd[1]) == -1)
 	{
-		ft_close_single_pipe((*fd)[0]);
-		ft_exit_failure_pipe(*fd, 2);
+		ft_close_single_pipe(fd[0]);
+		ft_exit_failure_pipe();
 	}
 }
 
-void	close_between_processes(int **fd, int i)
+void	close_between_processes(int fd[2][2], int i)
 {
 	if (i % 2 == 0)
 	{
@@ -52,7 +43,7 @@ void	close_between_processes(int **fd, int i)
 	}
 }
 
-int	processes_if_normal_case(int **fd, char **v, char **env, int c)
+int	processes_if_normal_case(int fd[2][2], char **v, char **env, int c)
 {
 	int	i;
 	int	status;
@@ -78,7 +69,8 @@ int	processes_if_normal_case(int **fd, char **v, char **env, int c)
 	}
 	return (status);
 }
-int	processes_if_heredoc_case(int **fd, char **v, char **env, int c)
+
+int	processes_if_heredoc_case(int fd[2][2], char **v, char **env, int c)
 {
 	int	i;
 	int	status;
@@ -107,13 +99,13 @@ int	processes_if_heredoc_case(int **fd, char **v, char **env, int c)
 
 int	main(int c, char **v, char **env)
 {
-	int	**fd;
+	int	fd[2][2];
 	int	status;
 	int	i;
 
 	if (c < 5)
 		return (1);
-	alloc_fds(&i, &fd, v);
+	alloc_fds(&i, fd, v);
 	if (i == 2)
 		status = processes_if_normal_case(fd, v, env, c);
 	else

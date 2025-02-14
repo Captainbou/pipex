@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/25 20:33:08 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/13 18:29:56 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/14 16:22:51 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,14 +47,12 @@ char	**split_string(int a, char c, char **str, char *s)
 	int	i;
 	int	j;
 	int	k;
-	int	f;
 
 	i = 0;
 	while (i < a)
 	{
 		k = 0;
 		j = 0;
-		f = 0;
 		while (s[k] && (s[k] == c || s[k] == '\t'))
 			k++;
 		while (s[j + k] && s[j + k] != c && s[k + j] != '\t')
@@ -73,8 +71,8 @@ char	**split_string(int a, char c, char **str, char *s)
 
 char	**ft_split_pipex(char const *s, char c)
 {
-	char **str;
-	int count;
+	char	**str;
+	int		count;
 
 	if (!s || !*s)
 		return (NULL);

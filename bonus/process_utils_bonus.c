@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/12 20:24:42 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/12 20:25:35 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/14 16:37:15 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void	if_execve_failed(char *p, char **tmp)
 	ft_exit(3, NULL);
 }
 
-void	dup_and_close(int in, int out, int **fd)
+void	dup_and_close(int in, int out, int fd[2][2])
 {
 	if (dup2(in, STDIN_FILENO) < 0)
 		close_exit(6, fd, NULL);

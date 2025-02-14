@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 17:39:44 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/12 22:07:31 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/14 16:19:17 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,11 +59,11 @@ char	*check_exe(char *paths, char *exe)
 	char	**tmp;
 
 	if (exe[0] == '/' && !access(exe, X_OK))
-		return (ft_strdup(exe));
+		return (free(paths), ft_strdup(exe));
 	if (exe[0] == '.' && !access(exe, X_OK))
-		return (ft_strdup(exe));
+		return (free(paths), ft_strdup(exe));
 	if (exe[0] == '.' || exe[0] == '/')
-		return (NULL);
+		return (free(paths), NULL);
 	tmp = ft_split_pipex(paths, ':');
 	free(paths);
 	if (!tmp)

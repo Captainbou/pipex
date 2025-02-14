@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 17:37:34 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/12 21:40:06 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/14 16:39:49 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	ft_quit(void)
 	exit(1);
 }
 
-void	close_exit(int exit_status, int **fd, char *arg)
+void	close_exit(int exit_status, int fd[2][2], char *arg)
 {
 	int	i;
 	int	j;
@@ -53,14 +53,12 @@ void	close_exit(int exit_status, int **fd, char *arg)
 			close(fd[i][j]);
 			j++;
 		}
-		free(fd[i]);
 		i++;
 	}
-	free(fd);
 	exit(exit_status);
 }
 
-void	ft_close(int **fd)
+void	ft_close(int fd[2][2])
 {
 	int	i;
 	int	j;
@@ -74,20 +72,12 @@ void	ft_close(int **fd)
 			close(fd[i][j]);
 			j++;
 		}
-		free(fd[i]);
 		i++;
 	}
-	free(fd);
 }
 
-void	ft_exit_failure_pipe(int **fd, int i)
+void	ft_exit_failure_pipe(void)
 {
 	perror("pipex");
-	while (i)
-	{
-		free(fd[i]);
-		i--;
-	}
-	free(fd);
 	exit(1);
 }

@@ -6,13 +6,13 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/12 20:06:54 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/12 20:27:22 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/14 16:34:32 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex_bonus.h"
 
-void	heredoc(int **fd, char **v)
+void	heredoc(int fd[2][2], char **v)
 {
 	char	*p;
 
@@ -34,7 +34,7 @@ void	heredoc(int **fd, char **v)
 	exit(0);
 }
 
-void	last_process_heredoc(int **fd, char **v, char **env, int c)
+void	last_process_heredoc(int fd[2][2], char **v, char **env, int c)
 {
 	char	**tmp;
 	int		fd_file2;
@@ -57,7 +57,7 @@ void	last_process_heredoc(int **fd, char **v, char **env, int c)
 	if_execve_failed(p, tmp);
 }
 
-void	process1_heredoc(int **fd, char **v, char **env)
+void	process1_heredoc(int fd[2][2], char **v, char **env)
 {
 	char	*p;
 	char	**tmp;

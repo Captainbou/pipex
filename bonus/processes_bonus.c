@@ -6,13 +6,13 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/12 20:22:21 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/12 20:23:08 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/14 16:37:44 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex_bonus.h"
 
-void	process1(int **fd, char **v, char **env)
+void	process1(int fd[2][2], char **v, char **env)
 {
 	char	*p;
 	int		fd_file1;
@@ -30,7 +30,7 @@ void	process1(int **fd, char **v, char **env)
 	if_execve_failed(p, tmp);
 }
 
-void	last_process(int **fd, char **v, char **env, int c)
+void	last_process(int fd[2][2], char **v, char **env, int c)
 {
 	char	**tmp;
 	int		fd_file2;
@@ -51,7 +51,7 @@ void	last_process(int **fd, char **v, char **env, int c)
 	if_execve_failed(p, tmp);
 }
 
-void	process_in_middle_odd(int i, int **fd, char **v, char **env)
+void	process_in_middle_odd(int i, int fd[2][2], char **v, char **env)
 {
 	char	**tmp;
 	char	*p;
@@ -64,7 +64,7 @@ void	process_in_middle_odd(int i, int **fd, char **v, char **env)
 	if_execve_failed(p, tmp);
 }
 
-void	process_in_middle_even(int i, int **fd, char **v, char **env)
+void	process_in_middle_even(int i, int fd[2][2], char **v, char **env)
 {
 	char	**tmp;
 	char	*p;
