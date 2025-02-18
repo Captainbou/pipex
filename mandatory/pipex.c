@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 22:53:05 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/12 22:48:43 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/18 13:42:56 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	processes(int *fd, char **v, char **env, int c)
 	if (pid1 == 0)
 		last_process(fd, v, env, c);
 	ft_close(fd);
-	waitpid(pid, &status, 0);
+	waitpid(pid, NULL, 0);
 	waitpid(pid1, &status, 0);
 	return (status);
 }
@@ -39,10 +39,12 @@ int	main(int c, char **v, char **env)
 	int	fd[2];
 	int	status;
 
-	if (c != 5)
+	if (!env || !*env)
 		return (1);
-	if (pipe(fd) < 0)
+	if (c != 5)
 		return (2);
+	if (pipe(fd) < 0)
+		return (3);
 	status = processes(fd, v, env, c);
 	return (WEXITSTATUS(status));
 }

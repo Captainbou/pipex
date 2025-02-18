@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/12 20:22:21 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/12 22:41:40 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/17 19:20:10 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ void	process1(int *fd, char **v, char **env)
 	int		fd_file1;
 	char	**tmp;
 
+	tmp = NULL;
 	fd_file1 = open(v[1], O_RDONLY);
 	if (fd_file1 < 0)
 		close_exit(4, fd, v[1]);

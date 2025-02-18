@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 22:53:05 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/14 16:47:25 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/18 14:00:00 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,9 @@ void	alloc_fds(int *i, int fd[2][2], char **v)
 		*i = 3;
 	else
 		*i = 2;
-	if (pipe(fd[0]) == -1)
+	if (pipe(fd[0]) < 0)
 		ft_exit_failure_pipe();
-	if (pipe(fd[1]) == -1)
+	if (pipe(fd[1]) < 0)
 	{
 		ft_close_single_pipe(fd[0]);
 		ft_exit_failure_pipe();
@@ -64,9 +64,11 @@ int	processes_if_normal_case(int fd[2][2], char **v, char **env, int c)
 		else if (pid == 0 && (i % 2) == 0)
 			process_in_middle_even(i, fd, v, env);
 		close_between_processes(fd, i);
-		waitpid(pid, &status, 0);
 		i++;
 	}
+	waitpid(pid, &status, 0);
+	while (waitpid(-1, NULL, 0) >= 0)
+		;
 	return (status);
 }
 
@@ -91,9 +93,11 @@ int	processes_if_heredoc_case(int fd[2][2], char **v, char **env, int c)
 		else if (pid == 0 && (i % 2) == 0)
 			process_in_middle_even(i, fd, v, env);
 		close_between_processes(fd, i);
-		waitpid(pid, &status, 0);
 		i++;
 	}
+	waitpid(pid, &status, 0);
+	while (waitpid(-1, NULL, 0) >= 0)
+		;
 	return (status);
 }
 
@@ -103,8 +107,10 @@ int	main(int c, char **v, char **env)
 	int	status;
 	int	i;
 
-	if (c < 5)
+	if (!env || !*env)
 		return (1);
+	if (c < 5)
+		return (2);
 	alloc_fds(&i, fd, v);
 	if (i == 2)
 		status = processes_if_normal_case(fd, v, env, c);
@@ -113,7 +119,7 @@ int	main(int c, char **v, char **env)
 		if (c < 6)
 		{
 			ft_close(fd);
-			return (1);
+			return (2);
 		}
 		status = processes_if_heredoc_case(fd, v, env, c);
 	}

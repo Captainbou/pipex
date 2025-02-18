@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/12 20:24:42 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/14 16:37:15 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/18 14:03:38 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,11 @@ void	if_not_found(char **tmp)
 
 void	if_execve_failed(char *p, char **tmp)
 {
+	ft_putstr_fd("pipex: ", 2);
+	perror(p);
 	free(p);
 	free_array(tmp);
-	ft_exit(3, NULL);
+	exit(127);
 }
 
 void	dup_and_close(int in, int out, int fd[2][2])
@@ -40,7 +42,7 @@ void	dup_and_close(int in, int out, int fd[2][2])
 	ft_close(fd);
 }
 
-void	ft_close_single_pipe(int *fd)
+void	ft_close_single_pipe(int fd[2])
 {
 	close(fd[0]);
 	close(fd[1]);

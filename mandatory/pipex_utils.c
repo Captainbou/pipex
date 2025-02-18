@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 17:39:44 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/14 16:19:17 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/18 14:10:21 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,15 +54,42 @@ char	*check_exe_helper(char **tmp, char *exe)
 	return (free_array(tmp), free(str), NULL);
 }
 
-char	*check_exe(char *paths, char *exe)
+char	*check_ifdir(char *exe, char **arr)
+{
+	int	fd;
+
+	fd = open(exe, O_DIRECTORY);
+	if (fd < 0)
+	{
+		if (!access(exe, X_OK))
+			return (ft_strdup(exe));
+		ft_putstr_fd("pipex: ", 2);
+		ft_putstr_fd(exe, 2);
+		ft_putstr_fd(": No such file or directory\n", 2);
+		free_array(arr);
+		exit(127);
+	}
+	else
+	{
+		close(fd);
+		ft_putstr_fd("pipex: ", 2);
+		ft_putstr_fd(exe, 2);
+		ft_putstr_fd(": is a directory\n", 2);
+		free_array(arr);
+		exit(126);
+	}
+	return (NULL);
+}
+
+char	*check_exe(char *paths, char *exe, char **arr)
 {
 	char	**tmp;
 
-	if (exe[0] == '/' && !access(exe, X_OK))
+	if (exe[0] == '.' && exe[1] == '/')
 		return (free(paths), ft_strdup(exe));
-	if (exe[0] == '.' && !access(exe, X_OK))
-		return (free(paths), ft_strdup(exe));
-	if (exe[0] == '.' || exe[0] == '/')
+	if (exe[0] == '/')
+		return (free(paths), check_ifdir(exe, arr));
+	if (exe[0] == '.')
 		return (free(paths), NULL);
 	tmp = ft_split_pipex(paths, ':');
 	free(paths);
@@ -83,10 +110,12 @@ char	*process_helper(int j, char **v, char **env, char ***tmp)
 			break ;
 		i++;
 	}
+	if (!env[i])
+		return (NULL);
 	env[i] = &env[i][5];
 	*tmp = ft_split_pipex(v[j], ' ');
 	if (!*tmp || !*tmp[0])
 		return (NULL);
 	pth = ft_substr(env[i], 5, ft_str_len(env[i]) - 5);
-	return (check_exe(pth, *tmp[0]));
+	return (check_exe(pth, *tmp[0], *tmp));
 }

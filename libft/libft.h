@@ -6,14 +6,13 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/02 13:23:37 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/02/13 18:47:15 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/02/14 17:00:18 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LIBFT_H
 # define LIBFT_H
 
-# include <stdarg.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -77,14 +76,4 @@ char				*ft_str_dup(const char *s1);
 char				*ft_sub_str(char *s, unsigned int start, size_t len);
 char				*ft_str_join(char *s1, char *s2);
 char				*ft_str_chr(const char *s, int c);
-int					ft_putchar(char c);
-int					handle_unsigned_down(unsigned long n, int base);
-int					handle_hex_up(unsigned long n);
-int					handle_decimal(int n);
-char				*ft_itoa_base(unsigned long n, int base);
-int					ft_putstr(char *s);
-int					ft_putstr_up(char *s);
-int					ft_put_adresse(unsigned long i);
-int					ft_printer(va_list ap, char c);
-int					ft_printf(const char *str, ...);
 #endif
